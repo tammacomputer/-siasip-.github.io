@@ -1,5 +1,13 @@
 <?php
 session_start();
+
+// Proses Logout
+if (isset($_GET['logout'])) {
+    session_destroy();
+    header("Location: index.php");
+    exit;
+}
+
 if (!isset($_SESSION['user_id'])) {
     header("Location: index.php");
     exit;
@@ -830,7 +838,7 @@ if (!isset($_SESSION['user_id'])) {
         function checkAuthStatus() {
             const userStr = localStorage.getItem('loggedInUser');
             if (!userStr) {
-                window.location.replace('index.php');
+                window.location.replace('?logout=true');
                 return null;
             }
             const userObj = JSON.parse(userStr);
@@ -847,7 +855,7 @@ if (!isset($_SESSION['user_id'])) {
         window.addEventListener('pageshow', function(event) {
             if (event.persisted) {
                 if (!localStorage.getItem('loggedInUser')) {
-                    window.location.replace('index.php');
+                    window.location.replace('?logout=true');
                 }
             }
         });
@@ -1418,7 +1426,7 @@ if (!isset($_SESSION['user_id'])) {
         
         function logoutApp() { new bootstrap.Modal(document.getElementById('modalLogout')).show(); }
         // Menggunakan replace() agar setelah logout riwayat kembali dihapus
-        function executeLogout() { localStorage.removeItem('loggedInUser'); window.location.replace('index.php'); }
+        function executeLogout() { localStorage.removeItem('loggedInUser'); window.location.replace('?logout=true'); }
 
         function getSiswaSesuaiAkses() {
             let validSiswa = dataSiswa;
